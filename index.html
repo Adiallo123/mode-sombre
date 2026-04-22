@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Galerie de Produits</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5fa;
+      color: #111;
+      transition: background 0.4s, color 0.4s;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    /* ===== DARK MODE ===== */
+    body.dark {
+      background-color: #13131a;
+      color: #f0f0f5;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    /* ===== TOGGLE BUTTON ===== */
+    .toggle-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: 1px solid #ccc;
+      border-radius: 30px;
+      padding: 8px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #555;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    body.dark .toggle-btn {
+      border-color: #3a3a4a;
+      color: #aaa;
+    }
+
+    .toggle-btn:hover {
+      background: #e9e9f0;
+    }
+
+    body.dark .toggle-btn:hover {
+      background: #2a2a34;
+    }
+
+    .toggle-track {
+      width: 36px;
+      height: 20px;
+      background: #ccc;
+      border-radius: 10px;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .toggle-track.on {
+      background: #534ab7;
+    }
+
+    .toggle-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.3s;
+    }
+
+    .toggle-track.on .toggle-thumb {
+      transform: translateX(16px);
+    }
+
+    /* ===== CARDS GRID ===== */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: #ffffff;
+      border: 1px solid #e0e0e8;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      animation: fadeIn 0.4s ease forwards;
+      opacity: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.4s;
+    }
+
+    body.dark .card {
+      background: #1e1e28;
+      border-color: #3a3a4a;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #888;
+    }
+
+    /* ===== CARD IMAGE ZONE ===== */
+    .card-img {
+      width: 100%;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      background: #f0f0f8;
+      transition: transform 0.3s ease, background 0.4s;
+    }
+
+    body.dark .card-img {
+      background: #2a2a36;
+    }
+
+    .card:hover .card-img {
+      transform: scale(1.1);
+    }
+
+    /* ===== CARD BODY ===== */
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #111;
+      transition: color 0.4s;
+    }
+
+    body.dark .card-title {
+      color: #f0f0f5;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      transition: color 0.4s;
+    }
+
+    body.dark .card-desc {
+      color: #9090a8;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      color: #111;
+      transition: color 0.4s;
+    }
+
+    body.dark .price {
+      color: #f0f0f5;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* ===== ANIMATION ===== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:nth-child(1) { animation-delay: 0s; }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>🛍️ Galerie de Produits</h1>
+    <button class="toggle-btn" onclick="toggleTheme()">
+      <div class="toggle-track" id="track">
+        <div class="toggle-thumb"></div>
+      </div>
+      <span id="toggle-label">Mode sombre</span>
+    </button>
+  </div>
+
+  <div class="cards">
+
+    <!-- Carte 1 -->
+    <div class="card">
+      <div class="card-img">👟</div>
+      <div class="card-body">
+        <div class="card-title">Air Runner X</div>
+        <div class="card-desc">Chaussures légères et respirantes pour coureurs urbains.</div>
+        <div class="card-footer">
+          <span class="price">89 €</span>
+          <span class="badge" style="background:#e6f1fb; color:#185fa5;">Nouveau</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte 2 -->
+    <div class="card">
+      <div class="card-img">🎧</div>
+      <div class="card-body">
+        <div class="card-title">SoundPulse Pro</div>
+        <div class="card-desc">Casque sans fil avec réduction de bruit active 40h.</div>
+        <div class="card-footer">
+          <span class="price">129 €</span>
+          <span class="badge" style="background:#eaf3de; color:#3b6d11;">Best-seller</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Carte 3 -->
+    <div class="card">
+      <div class="card-img">⌚</div>
+      <div class="card-body">
+        <div class="card-title">SmartWatch S3</div>
+        <div class="card-desc">Montre connectée avec suivi santé et GPS intégré.</div>
+        <div class="card-footer">
+          <span class="price">199 €</span>
+          <span class="badge" style="background:#fcebeb; color:#a32d2d;">-20%</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let darkMode = false;
+
+    function toggleTheme() {
+      darkMode = !darkMode;
+      document.body.classList.toggle('dark', darkMode);
+      document.getElementById('track').classList.toggle('on', darkMode);
+      document.getElementById('toggle-label').textContent = darkMode ? 'Mode clair' : 'Mode sombre';
+    }
+  </script>
+
+</body>
+</html>
